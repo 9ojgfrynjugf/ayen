@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Ayen Game</title>
+<style>
+body {background:#000;color:white;text-align:center;}
+canvas {background:#111;}
+</style>
+</head>
+<body>
+<h2>🎮 Ayen Runner</h2>
+<p>اضغط Space أو اضغط الشاشة للقفز</p>
+<canvas id="game" width="500" height="200"></canvas>
+
+<script>
+let c=document.getElementById("game");
+let ctx=c.getContext("2d");
+
+let player={x:50,y:150,w:20,h:20,dy:0};
+let gravity=0.6;
+let obstacles=[];
+let score=0;
+
+document.addEventListener("keydown",jump);
+document.addEventListener("click",jump);
+
+function jump(){
+ if(player.y===150){
+  player.dy=-10;
+ }
+}
+
+function loop(){
+ ctx.clearRect(0,0,500,200);
+
+ player.dy+=gravity;
+ player.y+=player.dy;
+ if(player.y>150){player.y=150;player.dy=0;}
+
+ ctx.fillStyle="cyan";
+ ctx.fillRect(player.x,player.y,player.w,player.h);
+
+ if(Math.random()<0.02){
+  obstacles.push({x:500,y:150,w:20,h:20});
+ }
+
+ obstacles.forEach((o,i)=>{
+  o.x-=4;
+  ctx.fillStyle="red";
+  ctx.fillRect(o.x,o.y,o.w,o.h);
+
+  if(player.x<o.x+o.w && player.x+player.w>o.x && player.y<o.y+o.h){
+    alert("انتهت اللعبة! النقاط: "+score);
+    location.reload();
+  }
+ });
+
+ score++;
+ ctx.fillStyle="white";
+ ctx.fillText("Score: "+score,10,20);
+
+ requestAnimationFrame(loop);
+}
+
+loop();
+</script>
+</body>
+</html>
